@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lawyer Dashboard — Justice Hub</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- SIDEBAR --> 
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo-icon">⚖</div>Justice<span>Hub</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Dashboard</div>
+        <a class="nav-item active" onclick="showTab('overview')"><span class="nav-icon">🏠</span>Overview</a>
+        <a class="nav-item" onclick="showTab('requests')"><span class="nav-icon">📥</span>Case Requests <span class="nav-badge">4</span></a>
+        <a class="nav-item" onclick="showTab('active')"><span class="nav-icon">📋</span>Active Cases</a>
+        <a class="nav-item" onclick="showTab('messages')"><span class="nav-icon">💬</span>Messages <span class="nav-badge nav-badge-gold">2</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Professional</div>
+        <a class="nav-item" onclick="showTab('profile')"><span class="nav-icon">👤</span>My Profile</a>
+        <a class="nav-item" onclick="showTab('documents')"><span class="nav-icon">📁</span>Case Documents</a>
+        <a class="nav-item" onclick="showTab('earnings')"><span class="nav-icon">💰</span>Earnings</a>
+        <a class="nav-item" onclick="showTab('ratings')"><span class="nav-icon">⭐</span>Ratings</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Account</div>
+        <a class="nav-item" onclick="showTab('settings')"><span class="nav-icon">⚙</span>Settings</a>
+        <a class="nav-item" href="index.html"><span class="nav-icon">🚪</span>Logout</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" style="background:linear-gradient(135deg,rgba(91,155,213,0.3),var(--gold-dim))">PS</div>
+        <div class="user-info"><div class="u-name">Adv. Khushi Sharma</div><div class="u-role" style="color:var(--gold)">Corporate Lawyer</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <div><div class="topbar-title" id="pageTitle">Lawyer Dashboard</div><div class="topbar-breadcrumb">Legal Professional Portal</div></div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge badge-success">● Available</span>
+        <div style="position:relative">
+          <button class="topbar-btn" onclick="toggleNotif()" id="notifBtn">🔔<span class="topbar-notif-dot"></span></button>
+          <div class="notif-dropdown" id="notifDropdown" style="display:none">
+            <div class="notif-header"><strong>Notifications</strong></div>
+            <div class="notif-item unread"><div class="notif-msg">New case request from Ramesh Gupta</div><div class="notif-time">10 min ago</div></div>
+            <div class="notif-item unread"><div class="notif-msg">Client uploaded new documents</div><div class="notif-time">1 hour ago</div></div>
+            <div class="notif-item"><div class="notif-msg">Payment received: ₹5,000</div><div class="notif-time">Yesterday</div></div>
+          </div>
+        </div>
+        <div class="user-avatar" style="background:linear-gradient(135deg,rgba(91,155,213,0.3),var(--gold-dim));cursor:pointer">PS</div>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <!-- OVERVIEW -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="dash-header"><h1>Welcome, Adv. Priya ⚖</h1><p>Your legal practice at a glance</p></div>
+        <div class="stats-row">
+          <div class="stat-card" style="--accent:var(--gold)"><div class="stat-icon">📋</div><div class="stat-num">8</div><div class="stat-label">Active Cases</div><div class="stat-change up">↑ 2 this week</div></div>
+          <div class="stat-card" style="--accent:var(--info)"><div class="stat-icon">📥</div><div class="stat-num">4</div><div class="stat-label">Pending Requests</div><div class="stat-change up">Review needed</div></div>
+          <div class="stat-card" style="--accent:var(--success)"><div class="stat-icon">✅</div><div class="stat-num">47</div><div class="stat-label">Resolved Cases</div><div class="stat-change up">All time</div></div>
+          <div class="stat-card" style="--accent:var(--gold)"><div class="stat-icon">💰</div><div class="stat-num">₹1.2L</div><div class="stat-label">This Month</div><div class="stat-change up">↑ 18% vs last</div></div>
+          <div class="stat-card" style="--accent:var(--danger)"><div class="stat-icon">⭐</div><div class="stat-num">4.9</div><div class="stat-label">Rating</div><div class="stat-change up">Top 5% lawyer</div></div>
+        </div>
+
+        <div class="dash-grid dash-grid-main">
+          <div>
+            <!-- Pending requests -->
+            <div class="dash-panel" style="margin-bottom:1.5rem">
+              <div class="panel-header">
+                <span class="panel-title">Pending Case Requests</span>
+                <button class="btn btn-outline btn-sm" onclick="showTab('requests')">View All</button>
+              </div>
+              <div class="panel-body" style="padding:0">
+                <table class="dash-table">
+                  <thead><tr><th>Client</th><th>Case Type</th><th>Submitted</th><th>Urgency</th><th>Action</th></tr></thead>
+                  <tbody id="lawyerRequestsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Active cases mini -->
+            <div class="dash-panel">
+              <div class="panel-header"><span class="panel-title">Active Cases Summary</span></div>
+              <div class="panel-body" style="padding:0">
+                <table class="dash-table">
+                  <thead><tr><th>Case</th><th>Client</th><th>Next Hearing</th><th>Status</th></tr></thead>
+                  <tbody id="lawyerActiveCasesTable"></tbody>
+                </table>
+              </div>
+              <div class="panel-footer"><a onclick="showTab('active');return false" href="#">View all active cases →</a></div>
+            </div>
+          </div>
+
+          <!-- Activity + quick actions -->
+          <div>
+            <div class="dash-panel" style="margin-bottom:1.5rem">
+              <div class="panel-header"><span class="panel-title">Quick Actions</span></div>
+              <div class="panel-body" style="display:flex;flex-direction:column;gap:0.75rem">
+                <button class="btn btn-outline btn-full" onclick="showTab('requests')">📥 Review Case Requests</button>
+                <button class="btn btn-outline btn-full" onclick="showTab('messages')">💬 Open Messages</button>
+                <button class="btn btn-outline btn-full" onclick="showTab('profile')">✏ Update Profile</button>
+                <button class="btn btn-outline btn-full" onclick="showToast('Calendar integration coming soon','info')">📅 Schedule Hearing</button>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="panel-header"><span class="panel-title">Activity Feed</span></div>
+              <div class="panel-body" style="padding:0.5rem 1rem">
+                <div class="activity-list" id="lawyerActivityList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE REQUESTS -->
+      <div class="tab-content" id="tab-requests">
+        <div class="dash-header"><h1>Case Requests</h1><p>Review and accept new client cases</p></div>
+        <div id="requestCards"></div>
+      </div>
+
+      <!-- ACTIVE CASES -->
+      <div class="tab-content" id="tab-active">
+        <div class="dash-header"><h1>Active Cases</h1><p>Manage your ongoing legal matters</p></div>
+        <div class="filters-bar">
+          <span class="filter-chip active">All</span>
+          <span class="filter-chip">Hearing Scheduled</span>
+          <span class="filter-chip">Awaiting Documents</span>
+          <span class="filter-chip">In Deliberation</span>
+        </div>
+        <div id="activeCasesCards"></div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="tab-content" id="tab-messages">
+        <div class="dash-header"><h1>Messages</h1><p>Secure communication with your clients</p></div>
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:1rem;height:500px">
+          <div class="dash-panel" style="overflow-y:auto">
+            <div class="panel-header" style="padding:0.75rem 1rem"><span class="panel-title" style="font-size:0.9rem">Clients</span></div>
+            <div id="lawyerConversationList"></div>
+          </div>
+          <div class="dash-panel" style="display:flex;flex-direction:column">
+            <div class="panel-header">
+              <div><div class="panel-title">Ramesh Gupta</div><div style="font-size:0.78rem;color:var(--text-muted)">Property Dispute Case</div></div>
+            </div>
+            <div class="message-list" id="lawyerMessageList" style="flex:1"></div>
+            <div class="message-input-row">
+              <input type="text" class="form-input" id="lawyerMsgInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendLawyerMessage()" />
+              <button class="btn btn-primary" onclick="sendLawyerMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="tab-content" id="tab-profile">
+        <div class="dash-header"><h1>My Profile</h1><p>Manage your professional listing</p></div>
+        <div class="dash-grid dash-grid-main">
+          <div class="dash-panel">
+            <div class="panel-header"><span class="panel-title">Profile Details</span><button class="btn btn-outline btn-sm" onclick="showToast('Profile saved!','success')">Save Changes</button></div>
+            <div class="panel-body">
+              <div class="profile-header">
+                <div class="profile-avatar-lg">👩‍⚖️</div>
+                <div>
+                  <div class="profile-name">Adv. Khushi Sharma</div>
+                  <div class="profile-spec">Corporate & Commercial Law</div>
+                  <div class="profile-rating"><span class="stars">★★★★★</span><span>4.9</span><span style="color:var(--text-muted)">(142 reviews)</span></div>
+                  <div class="profile-tags"><span class="profile-tag">M&A</span><span class="profile-tag">IPO</span><span class="profile-tag">Contracts</span><span class="profile-tag">SEBI</span></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="form-group"><label class="form-label">About / Bio</label><textarea class="form-textarea" style="min-height:100px">Senior corporate lawyer with 12 years of experience in M&A, IPO, and commercial contracts. Previously at Khaitan & Co. Admitted to the Bar Council of Maharashtra.</textarea></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Consultation Fee (₹/hr)</label><input type="number" class="form-input" value="5000" /></div>
+                <div class="form-group"><label class="form-label">Languages</label><input type="text" class="form-input" value="English, Hindi, Marathi" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Court(s) Practising In</label><input type="text" class="form-input" value="Bombay High Court, Supreme Court" /></div>
+            </div>
+          </div>
+          <div>
+            <div class="dash-panel" style="margin-bottom:1rem">
+              <div class="panel-header"><span class="panel-title">Profile Stats</span></div>
+              <div class="panel-body">
+                <div class="hcard-row">Profile Views <span>1,240</span></div>
+                <div class="hcard-row" style="margin-top:0.5rem">Total Cases <span>55</span></div>
+                <div class="hcard-row" style="margin-top:0.5rem">Win Rate <span style="color:var(--success)">87%</span></div>
+                <div class="hcard-row" style="margin-top:0.5rem">Response Time <span>&lt; 2 hrs</span></div>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="panel-header"><span class="panel-title">Availability</span></div>
+              <div class="panel-body">
+                <div class="form-group"><label class="form-label">Status</label>
+                  <select class="form-select">
+                    <option selected>Available</option>
+                    <option>Busy</option>
+                    <option>On Leave</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label">Working Hours</label><input type="text" class="form-input" value="Mon–Sat, 10AM–6PM" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTS -->
+      <div class="tab-content" id="tab-documents">
+        <div class="dash-header"><h1>Case Documents</h1><p>Review and manage client-submitted files</p></div>
+        <div id="lawyerDocumentsList"></div>
+      </div>
+
+      <!-- EARNINGS -->
+      <div class="tab-content" id="tab-earnings">
+        <div class="dash-header"><h1>Earnings</h1><p>Track your revenue and payments</p></div>
+        <div class="stats-row">
+          <div class="stat-card" style="--accent:var(--gold)"><div class="stat-icon">💰</div><div class="stat-num">₹1.2L</div><div class="stat-label">This Month</div></div>
+          <div class="stat-card" style="--accent:var(--success)"><div class="stat-icon">✅</div><div class="stat-num">₹8.6L</div><div class="stat-label">This Year</div></div>
+          <div class="stat-card" style="--accent:var(--info)"><div class="stat-icon">⏳</div><div class="stat-num">₹38,000</div><div class="stat-label">Pending</div></div>
+        </div>
+        <div class="dash-panel">
+          <div class="panel-header"><span class="panel-title">Payment History</span></div>
+          <div class="panel-body" style="padding:0">
+            <table class="dash-table">
+              <thead><tr><th>Date</th><th>Client</th><th>Case</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Mar 10, 2025</td><td>Ramesh Gupta</td><td>Property Dispute</td><td>₹5,000</td><td><span class="badge badge-success">Received</span></td></tr>
+                <tr><td>Mar 5, 2025</td><td>Sunita Patel</td><td>Divorce Case</td><td>₹8,000</td><td><span class="badge badge-success">Received</span></td></tr>
+                <tr><td>Mar 1, 2025</td><td>Arjun Mehta</td><td>IPO Filing</td><td>₹25,000</td><td><span class="badge badge-gold">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RATINGS -->
+      <div class="tab-content" id="tab-ratings">
+        <div class="dash-header"><h1>Ratings &amp; Reviews</h1><p>Client feedback on your services</p></div>
+        <div class="dash-grid dash-grid-2" style="margin-bottom:1.5rem">
+          <div class="dash-panel text-center">
+            <div class="panel-body">
+              <div style="font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--gold)">4.9</div>
+              <div class="stars" style="font-size:1.5rem;letter-spacing:0.1em">★★★★★</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.5rem">Based on 142 reviews</div>
+            </div>
+          </div>
+          <div class="dash-panel"><div class="panel-body" id="ratingBars"></div></div>
+        </div>
+        <div class="testimonials-grid" id="reviewsList"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="tab-content" id="tab-settings">
+        <div class="dash-header"><h1>Settings</h1><p>Manage your account and notifications</p></div>
+        <div class="dash-panel" style="max-width:560px">
+          <div class="panel-header"><span class="panel-title">Account Settings</span></div>
+          <div class="panel-body">
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="khushi.sharma@advocate.com" /></div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" value="+91 99887 76655" /></div>
+            <div class="form-group"><label class="form-label">New Password</label><input type="password" class="form-input" placeholder="Leave blank to keep current" /></div>
+            <button class="btn btn-primary mt-2" onclick="showToast('Settings saved!','success')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="scripts/main.js"></script>
+<script src="scripts/lawyer.js"></script>
+</body>
+</html>
